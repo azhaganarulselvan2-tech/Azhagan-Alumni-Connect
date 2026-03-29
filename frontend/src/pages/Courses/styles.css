@@ -1,0 +1,195 @@
+/**
+ * Course Roadmap Styles
+ * Additional styling for course components if needed beyond Tailwind/DaisyUI
+ */
+
+/* Smooth scrolling for course cards */
+.course-cards-container {
+  scroll-behavior: smooth;
+}
+
+/* Course card hover effects */
+.course-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.course-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Phase section animations */
+.phase-section {
+  animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Roadmap timeline vertical line */
+.roadmap-timeline-line {
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    oklch(var(--p)),
+    oklch(var(--s)),
+    oklch(var(--a))
+  );
+  opacity: 0.2;
+}
+
+/* Roadmap phase badges */
+.phase-badge {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+/* Expandable course details animation */
+.course-details-expanded {
+  animation: expandDetails 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes expandDetails {
+  from {
+    max-height: 0;
+    opacity: 0;
+  }
+  to {
+    max-height: 500px;
+    opacity: 1;
+  }
+}
+
+/* Chevron rotation animation */
+.chevron-rotated {
+  transform: rotate(180deg);
+}
+
+/* Loading skeleton for course cards */
+.skeleton {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Platform badge styles */
+.platform-udemy {
+  background-color: oklch(var(--p) / 0.1);
+  color: oklch(var(--p));
+}
+
+.platform-coursera {
+  background-color: oklch(var(--s) / 0.1);
+  color: oklch(var(--s));
+}
+
+.platform-linkedin {
+  background-color: oklch(var(--a) / 0.1);
+  color: oklch(var(--a));
+}
+
+.platform-edx {
+  background-color: oklch(var(--w) / 0.1);
+  color: oklch(var(--w));
+}
+
+/* Difficulty level badge styles */
+.difficulty-beginner {
+  background-color: oklch(var(--su) / 0.1);
+  border: 1px solid oklch(var(--su) / 0.3);
+}
+
+.difficulty-intermediate {
+  background-color: oklch(var(--wa) / 0.1);
+  border: 1px solid oklch(var(--wa) / 0.3);
+}
+
+.difficulty-advanced {
+  background-color: oklch(var(--er) / 0.1);
+  border: 1px solid oklch(var(--er) / 0.3);
+}
+
+/* Grid layout for roadmaps */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive course modal */
+@media (max-width: 640px) {
+  .course-modal-content {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Text truncation for long course names */
+.course-name-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Custom scrollbar for course lists */
+.course-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.course-list::-webkit-scrollbar-track {
+  background: oklch(var(--b2));
+}
+
+.course-list::-webkit-scrollbar-thumb {
+  background: oklch(var(--b3));
+  border-radius: 4px;
+}
+
+.course-list::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--bc) / 0.5);
+}
+
+/* Glow effect on active elements */
+.active-roadmap-glow {
+  box-shadow: 0 0 20px oklch(var(--p) / 0.2);
+}
+
+/* Success animation for confirmations */
+@keyframes successPulse {
+  0% {
+    box-shadow: 0 0 0 0 oklch(var(--su) / 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px oklch(var(--su) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(var(--su) / 0);
+  }
+}
+
+.success-animation {
+  animation: successPulse 0.6s ease-out;
+}

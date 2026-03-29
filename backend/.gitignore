@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Environment files (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# Firebase credentials (NEVER commit these!)
+serviceAccountKey.json
+serviceAccountKey*.json
+*-firebase-adminsdk*.json
+firebase-credentials*.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build output
+dist/
+build/
+
+# Test coverage
+coverage/
